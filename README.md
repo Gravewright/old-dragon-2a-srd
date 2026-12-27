@@ -2,7 +2,7 @@
 
 The Old Dragon 2nd Edition system for Gravewright VTT, built from the game's System Reference Document. **0.1.0 Alpha**.
 
-[Português brasileiro](README.pt-BR.md) · [Report an issue](https://github.com/Gravewright/old-dragon-2a-srd/issues)
+[Português brasileiro](README.pt-BR.md) · [Download ZIP](https://github.com/Gravewright/old-dragon-2a-srd/releases/tag/v0.1.0) · [Release notes](docs/releases/0.1.0.md) · [Report an issue](https://github.com/Gravewright/old-dragon-2a-srd/issues)
 
 One package brings character, monster and item sheets, the SRD compendiums, character creation, combat order and the rolls of the game.
 
@@ -19,9 +19,10 @@ The interface is in English, Portuguese and Spanish. The rules data is in Portug
 
 ## Install
 
-1. Build the ZIP with `python3 scripts/build.py`. It is written to `dist/`.
+1. Download the ZIP from the [release](https://github.com/Gravewright/old-dragon-2a-srd/releases/tag/v0.1.0) and check its SHA-256.
 2. The host owner opens **Systems → Install system → Install from ZIP**.
 3. Create a table with **Old Dragon 2: SRD**.
+4. For Portuguese or Spanish, turn on Translator in the table. Each user chooses the language in **Settings → Preferences**.
 
 ## Content
 
