@@ -1,0 +1,32 @@
+.gw-combat-panel.od2-combat{height:100%;min-height:0;--combat-current:#4ade80;--combat-next:#facc15;}
+.od2-combat .gw-combat-icon svg,.od2-combat .gw-combat-menu__trigger svg{width:18px;height:18px;}
+.od2-combat .gw-combat-toolbar{justify-content:stretch;}
+.od2-combat .gw-combat-toolbar>.gw-combat-icon{flex:0 0 36px;width:36px;height:36px;}
+.od2-combat .gw-combat-toolbar>.od2-combat-labelled{flex:1 1 auto;width:auto;}
+.od2-combat .gw-combat-toolbar>[data-od2-combat-action="pause"],.od2-combat .gw-combat-toolbar>[data-od2-combat-action="resume"]{margin-left:var(--space-2);}
+.od2-combat .od2-combat-labelled{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-1);padding:var(--space-0) var(--space-2);font-family:inherit;font-size:13px;white-space:nowrap;}
+.od2-combat .gw-combat-toolbar>.gw-combat-icon--primary{background:color-mix(in srgb,var(--gw-combat-accent) 14%,transparent);font-weight:600;}
+.od2-combat .gw-combat-rollbar{flex-wrap:wrap;}
+.od2-combat-scopes{display:flex;flex:1 1 auto;}
+.od2-combat .od2-combat-scopes>.gw-combat-icon{flex:1 1 auto;width:auto;border-radius:0;margin-left:-1px;color:var(--text);}
+.od2-combat .od2-combat-scopes>:first-child{margin-left:0;border-radius:var(--radius-md) 0 0 var(--radius-md);}
+.od2-combat .od2-combat-scopes>:last-child{border-radius:0 var(--radius-md) var(--radius-md) 0;}
+.od2-combat .gw-combat-icon:not(:disabled):hover,.od2-combat .gw-combat-icon:focus-visible{position:relative;z-index:1;}
+.od2-combat .gw-combat-icon:focus-visible{outline:1px solid var(--accent);outline-offset:1px;}
+.od2-combat-aside{display:grid;margin-left:auto;text-align:right;}
+.od2-combat-aside>*{grid-area:1/1;}
+.od2-combat-progress{font-size:12px;color:var(--text-muted);opacity:0;animation:od2-combat-appear 0s .3s forwards;}
+.od2-combat .is-running .gw-combat-header__next{animation:od2-combat-leave 0s .3s forwards;}
+@keyframes od2-combat-appear{to{opacity:1;}}
+@keyframes od2-combat-leave{to{opacity:0;}}
+@media (pointer:coarse){.od2-combat .gw-combat-toolbar>.gw-combat-icon,.od2-combat .gw-combat-rollbar .gw-combat-icon{height:40px;}}
+.od2-combat-menu{position:fixed;z-index:var(--z-popover,10000);max-width:calc(100vw - var(--space-4));}
+.od2-combat-menu .gw-combat-menu__list{position:static;inset:auto;box-sizing:border-box;min-width:min(180px,calc(100vw - var(--space-4)));max-width:calc(100vw - var(--space-4));max-height:min(420px,calc(100dvh - var(--space-4)));overflow-y:auto;}
+.od2-combat .gw-combat-menu__trigger{padding:var(--space-0);border:0;background:transparent;font:inherit;}
+.od2-combat .gw-combat-menu__trigger:focus-visible{outline:1px solid var(--accent);outline-offset:2px;}
+.od2-combat-status{font-size:12px;color:var(--text-muted);margin:var(--space-0);}
+.od2-combat-status p{margin:var(--space-0) var(--space-0) var(--space-1);}
+.od2-combat-sheet{width:min(1100px,calc(100vw - 26px));max-height:calc(100dvh - 42px);}
+.od2-combat-sheet__body{min-height:0;overflow:auto;}
+.od2-combat-group{margin:var(--space-2) var(--space-0) var(--space-half);color:var(--text-muted);font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.02em;}
+.od2-combat .gw-combat-list>.od2-combat-group:first-child{margin-top:var(--space-0);}

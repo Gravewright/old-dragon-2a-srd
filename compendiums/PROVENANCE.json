@@ -1,0 +1,37 @@
+{
+  "work": "Old Dragon 2ª Edição: Documento de Referência do Sistema (SRD)",
+  "publisher": "Old Dragon Editora",
+  "authors": [
+    "Antonio Sá Neto",
+    "Dan Ramos",
+    "Fabiano Neme"
+  ],
+  "license": "CC-BY-SA-4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "url": "https://olddragon.com.br/livros/srd",
+  "changes": "Texto estruturado em campos; textos de ambientação deixados de fora.",
+  "chapters": {
+    "raca": "f117beed467b163f1665df0848f0d68bde360d51769aa6cb8ed597374a9b519b",
+    "classe": "6b2adbf20615d27652bcc36470acbc4fb37b4774017726e5959c39e11eb936c6",
+    "equipamento": "9b76ba38a1f1d15cc6fb84dbf33787c4cdfc31678597cdebaf7553d0d4523ffe",
+    "magia": "5886ae2cad30c109d015678e2498c63fff2149c0567869441075002e3f8e3d19",
+    "mestrando": "ab4badcd589b28ebd5ef6b7b9f5392aec3dcbf34f18ce1df0746821b72e15b66",
+    "monstros-a-d": "4060e52b3478f51effe74f371e84265c2ab047da20b58f0b0ff52df569d6e85d",
+    "monstros-e-k": "100516721814e0dbf302495b88e2c9cfff31dcca8799c518388aab13d70f9d8e",
+    "monstros-l-z": "2d296091eba8f1ca6b0d73a086cf85d7fd5c56e58b580d898b3935be3835597b",
+    "humanos-e-semi-humanos": "0d080f9519b4d21396ae3e4f097279943b16c65bcce64885cb2723ba6d3c56a0",
+    "campanha": "48e7e6431ffe35ebfbda4c663ae6a0055e1681c8f2445dd083912ac88dd4bf5f"
+  },
+  "counts": {
+    "od2-races": 6,
+    "od2-classes": 4,
+    "od2-specializations": 16,
+    "od2-weapons": 28,
+    "od2-armors": 7,
+    "od2-gear": 65,
+    "od2-magic": 105,
+    "od2-spells": 151,
+    "od2-monsters": 202,
+    "od2-people": 55
+  }
+}

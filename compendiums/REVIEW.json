@@ -1,0 +1,667 @@
+[
+ {
+  "kind": "monster",
+  "name": "Esfera da Aniquilação",
+  "reason": "Dados de vida variáveis: Especial [Especial]"
+ },
+ {
+  "kind": "monster",
+  "name": "Hidra",
+  "reason": "Dados de vida variáveis: 5 a 12 [25 a 60]"
+ },
+ {
+  "kind": "magic",
+  "name": "Espadas Inteligentes",
+  "reason": "Tabela de geração; consulte o SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Abençoar",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Abrir",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Adivinhação",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Ajuda",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Amaldiçoar",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Ampliar Plantas",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Andar sobre as Águas",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Animar Cadáveres",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Aprisionamento",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Aprisionar Alma",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Arma Abençoada",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Arma Encantada",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Aterrorizar",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Barreira Mental",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Bastão em Serpente",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Carne em Pedra",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Causar Doenças",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Cerrar Portas",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Clarividência",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Clone",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Comunhão",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Concha Antimagia",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Confusão",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Conjurar Animais",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Consagrar",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Constrição",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Controlar o Clima",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Criar Água",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Criar Alimentos",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Criar Mortos-Vivos",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Criar Passagens",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Curar Doenças",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Desejo",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Detectar Alinhamento",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Detectar Armadilhas",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Detectar Invisibilidade",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Disco Flutuante",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Dissipar Magia",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Dissipar o Caos",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Drenar Vida",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Encantar Item",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Enfeitiçar Monstros",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Enfeitiçar Pessoas",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Escudo Arcano",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Escuridão",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Escuridão Contínua",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Esfera Prismática",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Falar com Animais",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Falar com Monstros",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Falar com Mortos",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Falar com Plantas",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Força Arcana",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Ilusão",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Ilusão Melhorada",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Ilusão Permanente",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Imobilizar Pessoas",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Imobilizar Monstros",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Imunidade à Magia",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Infravisão",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Invisibilidade",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Invisibilidade 3 metros",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Invocar Criaturas",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Lama em Pedra",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Lentidão",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Ler Idiomas",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Levitação",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Localizar Objetos",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Luz",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Luz Contínua",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Magia Astral",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Magia da Morte",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Medo",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Mensagem",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Metamorfose",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Metamorfosear-se",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Miragem",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Missão",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Muralha de Energia",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Muralha de Ferro",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Neutralizar Veneno",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Névoa Mortal",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Olho Arcano",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Oração",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Palavra do Poder: Atordoar",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Palavra do Poder: Matar",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Palavra Sagrada",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Partir Água",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Passagem Secreta",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Patas de Aranha",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Pedra em Carne",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Pedra em Lama",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Penitência",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Percepção Extrassensorial",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Permanência",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Porta Dimensional",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Portal",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Praga de Insetos",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Profanar",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Proteger Fortalezas",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Proteção contra Alinhamento",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Proteção contra Temperatura",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Proteção contra Projéteis",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Purificar Alimentos",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Queda Suave",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Recipiente Arcano",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Reflexos",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Remover Maldição",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Remover Medo",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Remover Missão",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Resistir à Energia",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Respirar na Água",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Restauração",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Reverter Gravidade",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Reviver Mortos",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Roupa Encantada",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Santuário",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Silêncio",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Símbolo",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Simulacro",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Som Ilusório",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Sono",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Telecinesia",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Teleporte",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Terremoto",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Trancar",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Velocidade",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Ventriloquismo",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Visão",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Visão da Verdade",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ },
+ {
+  "kind": "spell",
+  "name": "Voo",
+  "reason": "Efeito sem dano ou cura fixos; fica o texto do SRD."
+ }
+]
