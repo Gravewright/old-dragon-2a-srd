@@ -7,6 +7,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from combat import hero, owned
 from table import CHROMIUM, DESKTOP, LOCALES, PHONE, Member
+from waiting import close_window
 
 # Text that a box hides, and text smaller than the interface allows.
 CUT = '''root=>{const found=[],view=root.ownerDocument.defaultView;for(const node of root.querySelectorAll('*')){
@@ -49,13 +50,13 @@ def visit(member, actors, view):
         expect(member.modal().locator('.od2-modal-body > *').first).to_be_visible()
         page.wait_for_timeout(500)
         view.look(member.modal(), name)
-        member.modal().locator('.od2-close').click()
+        close_window(member.modal())
     sheet.locator('[data-od2-key=mode]').click()
     for row, name in (('Espada Longa', 'attack'), ('Mísseis Mágicos', 'cast')):
         sheet.locator('.od2-line-name', has_text=row).first.click()
         expect(member.modal()).to_be_visible()
         view.look(member.modal(), name)
-        member.modal().locator('.od2-close').click()
+        close_window(member.modal())
     member.close_windows()
     sheet = member.open(actors['new'])
     sheet.locator('[data-od2-key=create]').click()
@@ -70,7 +71,7 @@ def visit(member, actors, view):
     books = member.settings()
     page.wait_for_timeout(400)
     view.look(books, 'books')
-    books.locator('.od2-close').click()
+    close_window(books)
     member.close_house()
     if member.who == 'gm':
         scene = member.seed['scene']

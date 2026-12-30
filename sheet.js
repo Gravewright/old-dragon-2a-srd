@@ -8,24 +8,16 @@ import {createForms} from './forms.js';
 import {openBuilder,openLevelUp,openPicker} from './builder-ui.js';
 import {BUILD_TYPES,OWNED_TYPES,acceptsItemDrop,dropReference,droppedItem,listOf,ownedItem} from './item-drop.js';
 
-export function openModal(api,doc,title,signal,closeLabel='Close',opener=doc.activeElement){
-  const make=(tag,cls,text)=>{const node=doc.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
-  const window=make('section','od2-modal'),header=make('header','od2-modal-title',title),close=make('button','od2-close','×');
-  window.setAttribute('translate','no');window.setAttribute('aria-label',title);window.dataset.movable='';header.dataset.moveHandle='';
-  close.type='button';close.setAttribute('aria-label',closeLabel);close.onclick=()=>window.close();header.append(close);window.append(header);
-  const abort=()=>window.close(true);signal?.addEventListener('abort',abort,{once:true});
-  window.addEventListener('close',()=>{
-    signal?.removeEventListener('abort',abort);
-    queueMicrotask(()=>{if(!signal?.aborted&&opener?.isConnected&&!opener.disabled&&!opener.closest('[inert]'))opener.focus();});
-  },{once:true});
-  return api.ui.openModal(window,{nested:true});
-}
-
 /** Common host of every sheet: the document, its save queue, its windows and what other people change meanwhile. */
-export async function mountSheet(block,system,isItem=false,initialView){
-  const {root,context,api,signal,storage}=block,doc=root.ownerDocument,t=(key,params)=>api.i18n.t(key,params);root.setAttribute('translate','no');
-  const scope=context.tokenId?{tokenId:context.tokenId}:{},readActor=()=>api.actors.sheet(context.actorId,scope);
-  let view=initialView??(isItem?await api.items.get(context.itemId):await readActor());if(signal.aborted)return;
+export async function mountSheet({root,context,api,signal,storage,sheet:frame},system,isItem=false){
+  const doc=root.ownerDocument,t=(key,params)=>api.i18n.t(key,params);root.setAttribute('translate','no');
+  const scope=context.tokenId?{tokenId:context.tokenId}:{},shown=()=>({...(isItem?frame.item:frame.actor),data:frame.data,canEdit:frame.canEdit});
+  let view=shown();
+  /** Only the window itself can read a sheet that is presented to this member. */
+  async function readActor(){
+    if(!frame.canEdit){const value=shown();if(value.version>=view.version&&value.sheetVersion>=view.sheetVersion)return value;}
+    return api.actors.sheet(context.actorId,scope);
+  }
   const type=isItem?view.type:view.type||view.actorType||context.actorType,{el}=createForms({doc,t});
   const prepare=data=>{const next=structuredClone(object(data));return isItem?next:settle(next,type);};
   let draft=prepare(view.data),name=view.name,changes=0,saved=0,pending,timer,uploading=null,editing=0,updates,building=false,saveState='saved',conflicted=false,sheet;
@@ -60,7 +52,7 @@ export async function mountSheet(block,system,isItem=false,initialView){
   }
   function flush(){clearTimeout(timer);pending??=drain().finally(()=>{pending=undefined;void updates?.resume();});return pending;}
   async function flushAll(){for(;;){const current=drops;await Promise.all([current,uploading,...work]);await flush();if(signal.aborted||current===drops&&!uploading&&!work.size)return;}}
-  root.closest('.gw-window,.item-sheet,.od2-combat-sheet')?.addEventListener('gravewright:sheet-flush',event=>event.detail.waitUntil(flushAll().catch(cause=>{error(cause);throw cause;})),{signal});
+  frame.beforeClose(()=>flushAll().catch(cause=>{error(cause);throw cause;}));
   signal.addEventListener('abort',()=>clearTimeout(timer),{once:true});
   const mutate=change=>{if(!view.canEdit||building)return;change(draft);draft=prepare(draft);mark();render();};
   /** Typing in a field keeps the field: the sheet is not drawn again. */
@@ -70,9 +62,10 @@ export async function mountSheet(block,system,isItem=false,initialView){
 
   // ---- windows and actions
   const hold=()=>{editing++;let held=true;return ()=>{if(held){held=false;editing--;void updates?.resume();}};};
-  function modal(title,from=opener||doc.activeElement){
-    const key=from?.dataset?.od2Key,release=hold(),window=openModal(api,doc,title,signal,t('close'),from);windows.add(window);
-    window.addEventListener('gravewright:sheet-flush',event=>event.detail.waitUntil(Promise.all([...work]).then(flush).catch(cause=>{error(cause);throw cause;})));
+  /** A window closes once what it started is saved; a failed save keeps it open. */
+  const finished=()=>!work.size&&!pending&&changes===saved||Promise.all([...work]).then(flush).then(()=>true,cause=>{error(cause);return false;});
+  function modal(title,{width}={}){
+    const from=opener||doc.activeElement,key=from?.dataset?.od2Key,release=hold(),window=system.openModal(title,{signal,opener:from,width,canClose:finished});windows.add(window);
     window.addEventListener('close',()=>{windows.delete(window);release();queueMicrotask(()=>{if(!signal.aborted&&!from?.isConnected&&key)shell.querySelector(`[data-od2-key="${CSS.escape(key)}"]`)?.focus();});},{once:true});return window;
   }
   /** One action at a time per control; its writes stay in the save queue. */
@@ -93,7 +86,7 @@ export async function mountSheet(block,system,isItem=false,initialView){
     for(const kind of ['portrait','token']){
       const input=el('input');input.type='file';input.accept='image/png,image/jpeg,image/webp';body.append(forms.wrap(t(kind==='portrait'?'token.uploadPortrait':'token.uploadToken'),input));
       input.onchange=()=>{const file=input.files?.[0];if(!file||uploading)return;if(file.size>1e7){say(t('error.file_too_large'));return;}
-        input.disabled=true;uploading=(async()=>{await flush();await block.host.call('actor.image.upload',{id:context.actorId,kind,file});view=await readActor();if(!signal.aborted){draft=prepare(view.data);name=view.name;render();frame();}})().catch(problem).finally(()=>{uploading=null;input.disabled=false;input.value='';void updates?.resume();});};
+        input.disabled=true;uploading=(async()=>{await flush();await api.actors.uploadImage({id:context.actorId,kind,file});view=await readActor();if(!signal.aborted){draft=prepare(view.data);name=view.name;render();frame();}})().catch(problem).finally(()=>{uploading=null;input.disabled=false;input.value='';void updates?.resume();});};
     }
     function frame(){
       framing.replaceChildren();const url=view.portraitUrl||view.tokenUrl;if(!url)return;const picture=el('div','od2-portrait-preview'),image=el('img','od2-portrait-preview-image');image.src=url;image.alt='';image.style.objectPosition=portraitPosition();picture.append(image);
@@ -125,10 +118,10 @@ export async function mountSheet(block,system,isItem=false,initialView){
   function render(){if(!signal.aborted)sheet.render(notice);status();}
 
   if(!isItem){
-    const surface=root.closest('.gw-window')||root,accepts=event=>view.canEdit&&!building&&acceptsItemDrop(event.dataTransfer);
+    const surface=frame.root||root,accepts=event=>view.canEdit&&!building&&acceptsItemDrop(event.dataTransfer);
     surface.addEventListener('dragover',event=>{if(accepts(event)){event.preventDefault();event.dataTransfer.dropEffect='copy';}},{signal});
     surface.addEventListener('drop',event=>{
-      if(!accepts(event))return;event.preventDefault();event.stopPropagation();const ref=dropReference(event.dataTransfer,context);
+      if(!accepts(event))return;event.preventDefault();event.stopPropagation();const ref=dropReference(event.dataTransfer);
       drops=drops.then(async()=>{
         const item=ref&&await droppedItem(ref,{api,sources:type==='character'?system.sources:null});if(signal.aborted)return;if(!item)throw Object.assign(Error(),{code:'unsupported_item'});
         const entry=add(item);if(entry)sheet.reveal?.(listOf(item.type),entry.id);
@@ -136,7 +129,7 @@ export async function mountSheet(block,system,isItem=false,initialView){
     },{signal});
     updates=createSheetRefresh({context,signal,current:()=>view,busy:()=>pending||uploading||editing||building||changes!==saved,read:readActor,error,
       apply:current=>{if(current.sheetVersion!==view.sheetVersion||current.version!==view.version||current.canEdit!==view.canEdit){view=current;draft=prepare(view.data);name=view.name;render();}}});
-    const release=system.actorUpdates.subscribe(updates.invalidate);signal.addEventListener('abort',release,{once:true});
+    const release=system.actorUpdates.subscribe(updates.invalidate),watch=frame.onChange(()=>{if(!frame.canEdit||!view.canEdit)updates.invalidate();});signal.addEventListener('abort',()=>{release();watch?.remove();},{once:true});
   }
   render();
   const languages=api.i18n.onChange(()=>render());signal.addEventListener('abort',languages,{once:true});

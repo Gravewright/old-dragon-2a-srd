@@ -8,7 +8,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from combat import hero, owned
 from table import CHROMIUM, DESKTOP, PHONE, Member
-from waiting import until
+from waiting import close_window, until
 
 PIXEL = base64.b64decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8Dwn4EIwDiqkL4KAcT9GO0U4BxoAAAAAElFTkSuQmCC')
 
@@ -180,7 +180,7 @@ class Sheets:
         window.locator('input[type=file]').first.set_input_files({'name': 'vera.png', 'mimeType': 'image/png', 'buffer': PIXEL})
         expect(window.locator('.od2-portrait-preview')).to_be_visible(timeout=20000)
         self.shot(window, 'token')
-        window.locator('.od2-close').click()
+        close_window(window)
         expect(sheet.locator('.od2-portrait img, img.od2-portrait')).to_have_count(1)
         sheet.locator('[data-od2-key=adjust]').click()
         window = self.player.modal()

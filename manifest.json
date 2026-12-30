@@ -2,10 +2,10 @@
  "id": "gravewright.old-dragon-2",
  "name": "Old Dragon 2: SRD",
  "version": "0.1.0",
- "description": "Old Dragon 2: SRD for Gravewright VTT 0.4.6 or newer: character, monster and item sheets, character creation from the marked compendiums, SRD compendiums and combat order. Compatible material, neither official nor endorsed by Old Dragon Editora.",
+ "description": "Old Dragon 2: SRD for Gravewright VTT 0.6.0 or newer: character, monster and item sheets, character creation from the marked compendiums, SRD compendiums and combat order. Compatible material, neither official nor endorsed by Old Dragon Editora.",
  "author": "Ricardo Tristão; Gravewright contributors",
  "license": "MIT AND CC-BY-SA-4.0",
- "sdk": {"requires": ">=1.3.0 <2.0.0", "tested": "1.3.0"},
+ "sdk": {"requires": ">=1.0.0 <1.1.0", "tested": "1.0.0"},
  "entry": "main.js",
  "content": {"compendiums": ["compendiums/personagem.json", "compendiums/equipamento.json", "compendiums/magias.json", "compendiums/monstros.json"]},
  "system": {
@@ -25,6 +25,16 @@
    {"id": "specialization", "label": "Specialization", "labelKey": "itemType.specialization", "icon": "User"},
    {"id": "effect", "label": "Effect", "labelKey": "itemType.effect", "icon": "Sparkle"}
   ],
-  "combat": {"formula": "1d20", "manualInput": "number", "requiresProvider": false}
+  "combat": {"formula": "1d20", "manualInput": "number", "requiresProvider": false},
+  "travel": {"pace": 9, "turns": 1, "costs": {"plains": 1, "hills": 2, "woods": 2, "desert": 2, "snow": 3, "swamp": 3, "mountains": 4}},
+  "trade": {
+   "currency": "PO",
+   "actorTypes": ["character"],
+   "coins": [{"path": "currency.po", "value": 100}, {"path": "currency.pp", "value": 10}, {"path": "currency.pc", "value": 1}],
+   "price": {"path": "cost", "value": 1},
+   "lot": "bundle",
+   "items": [{"path": "items", "types": ["weapon", "ammo", "armor", "gear", "magic"]}],
+   "entry": {"id": "$id", "sourceId": "$source", "name": "$name", "type": "$type", "quantity": "$quantity", "equipped": false, "enabled": true, "data": "$data"}
+  }
  }
 }

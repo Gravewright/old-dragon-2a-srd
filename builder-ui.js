@@ -26,7 +26,7 @@ function masteryFields(forms,t,choice,weapons,chosen,groups,change){
 
 /** Creation reads every book this table marked: races, classes, specializations, spells and equipment. */
 export async function openBuilder({doc,t,api,modal,sources,draft,commit,failure}){
-  const forms=createForms({doc,t}),{el}=forms,window=modal(t('builder.create'));window.classList.add('od2-builder');
+  const forms=createForms({doc,t}),{el}=forms,window=modal(t('builder.create'),{width:700});window.classList.add('od2-builder');
   const body=el('div','od2-modal-body');window.append(body);body.append(el('p','od2-empty',t('loading')));
   let books;try{books=await sources.load(['race','class','specialization','spell',...GEAR]);}catch(error){body.replaceChildren(el('p','od2-notice',failure(error)));return;}
   if(!window.isConnected)return;

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from playwright.sync_api import expect
 
-from waiting import keep_entry_closed, until
+from waiting import close_windows, keep_entry_closed, until
 
 ROOT = Path(__file__).resolve().parents[2]
 SYSTEM = 'gravewright.old-dragon-2'
@@ -94,15 +94,15 @@ class Member:
         return self.page.locator('.od2-modal').last
 
     def close_windows(self):
-        for selector in ('.od2-modal .od2-close', '.actor-directory__sheet [data-window=close]'):
-            for button in reversed(self.page.locator(selector).all()):
-                button.click()
+        close_windows(self.page, '.od2-modal')
+        for button in reversed(self.page.locator('.actor-directory__sheet [data-window=close]').all()):
+            button.click()
 
     def settings(self):
         if not self.page.locator('.house-menu').is_visible():
             self.page.locator('.game-menubar__logo').click()
-        self.page.locator('[data-house-section=system]').click()
-        self.page.locator(f'[data-module-customize="{SYSTEM}"]').click()
+        self.page.locator('[data-house-section=preferences]').click()
+        self.page.locator('.od2-settings-open').click()
         modal = self.page.locator('.od2-modal').filter(has=self.page.locator('.od2-character-sources'))
         expect(modal).to_be_visible(timeout=30000)
         return modal

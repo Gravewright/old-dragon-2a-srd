@@ -10,21 +10,21 @@ export const scaled=(amount,factor)=>factor<=0?0:amount<=0?0:Math.max(1,Math.flo
 
 /** What a chat roll means at this table: outcomes for everybody, and damage or healing to hand out. */
 export function createChatActions({api,signal,chatRolls,words,t,openModal}){
-  const seen=new Set();let doc=null,role='player';
+  const seen=new Set(),doc=document,{role}=api.me;
   const el=(tag,cls,text)=>{const node=doc.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;};
   const sheet=token=>api.actors.sheet(token.actorId,{tokenId:token.id});
 
   /** Tokens under a marker that carries the name of the spell. */
   async function marked(scene,tokens,name){
     if(!name)return new Set();
-    try{const [maps,layers]=await Promise.all([api.maps.state(),api.maps.layers({mapId:scene})]),map=(maps.maps||[]).find(row=>row.id===scene),scale=mapScale(map),areas=(layers.markers||[]).filter(row=>sameTarget(row.title,name)&&row.origin);
+    try{const [maps,layers]=await Promise.all([api.scenes.state(),api.objects.list({mapId:scene})]),map=(maps.maps||[]).find(row=>row.id===scene),scale=mapScale(map),areas=(layers.markers||[]).filter(row=>sameTarget(row.title,name)&&row.origin);
       return new Set(tokens.filter(token=>areas.some(marker=>insideArea(marker,tokenBox(token,scale)))).map(token=>token.id));}catch{return new Set();}
   }
   async function apply(message,info,total){
-    const scene=await sceneOf(api,{sceneId:message.sceneId}).catch(()=>null),all=(await sceneTokens(api,scene)).filter(token=>role==='gm'||token.canControl);
+    const scene=await sceneOf(api,{sceneId:message.sceneId}).catch(()=>null),all=(await sceneTokens(api,scene)).filter(token=>token.actorId&&(role==='gm'||token.canControl));
     const rows=all.length?all.map(token=>({key:token.id,name:token.name||t('combat.unknownCombatant'),actorId:token.actorId,tokenId:token.id,id:token.id}))
       :((await api.actors.state()).actors||[]).filter(actor=>actor.canEdit!==false&&(role==='gm'||actor.canOpen!==false)).map(actor=>({key:actor.id,name:actor.name,actorId:actor.id,tokenId:null,id:null}));
-    const healing=info.kind==='healing',inside=scene&&all.length?await marked(scene,all,info.name):new Set(),forms=createForms({doc,t}),modal=openModal(api,doc,t(healing?'healing':'damage'),signal,t('close')),done=new Set();modal.classList.add('od2-apply');
+    const healing=info.kind==='healing',inside=scene&&all.length?await marked(scene,all,info.name):new Set(),forms=createForms({doc,t}),modal=openModal(t(healing?'healing':'damage')),done=new Set();modal.classList.add('od2-apply');
     const amount=forms.number(t('amount'),total,()=>{for(const row of rows)row.refresh?.();},{min:0,max:9999});
     const {node,submit}=forms.form(modal,t('apply'),async()=>{
       const chosen=rows.filter(row=>row.check.value&&!done.has(row.key));if(!chosen.length)throw Object.assign(Error(),{code:'no_target'});
@@ -68,7 +68,7 @@ export function createChatActions({api,signal,chatRolls,words,t,openModal}){
   }
   const outcome=(kind,extra='')=>el('strong',`od2-chat-outcome${['failure','miss','fumble'].includes(kind)?' od2-bad-outcome':''}`,[t(`outcome.${kind}`),extra].filter(Boolean).join(' · '));
   async function read(message){
-    if(!message?.id||!message.roll||message.deleted||seen.has(String(message.id))||!doc)return;
+    if(!message?.id||!message.roll||message.deleted||seen.has(String(message.id)))return;
     const info=parseLabel(message.text,words);if(!info.kind&&info.limit===null)return;
     let result;try{result=rollResult(message);}catch{return;}seen.add(String(message.id));
     const node=el('div','od2-chat-actions'),expression=String(message.roll.expression||'').replace(/\s/g,'');
@@ -80,10 +80,7 @@ export function createChatActions({api,signal,chatRolls,words,t,openModal}){
     else if(info.limit!==null)node.append(outcome(expression==='1d20'?testOutcome(result.natural,info.limit):result.total<=info.limit?'success':'failure'));
     if(node.childElementCount)chatRolls.add(message.id,node,signal);
   }
-  function mount(block){
-    doc=block.root.ownerDocument;role=block.context.role;const release=api.events.on('chat.message',payload=>void read(payload?.message??payload));
-    void Promise.resolve(api.chat.history()).then(rows=>{for(const row of (Array.isArray(rows)?rows:rows?.messages||[]).slice(-30))void read(row);}).catch(()=>{});
-    block.signal?.addEventListener('abort',()=>release?.(),{once:true});return release;
-  }
-  return {mount,read};
+  /** Every message on the screen, those already there included. */
+  const follow=()=>chatRolls.follow(message=>void read(message));
+  return {follow,read};
 }

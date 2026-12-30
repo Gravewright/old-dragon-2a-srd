@@ -20,13 +20,12 @@
 @keyframes od2-combat-appear{to{opacity:1;}}
 @keyframes od2-combat-leave{to{opacity:0;}}
 @media (pointer:coarse){.od2-combat .gw-combat-toolbar>.gw-combat-icon,.od2-combat .gw-combat-rollbar .gw-combat-icon{height:40px;}}
+:scope.od2-combat-layer{display:contents;}
 .od2-combat-menu{position:fixed;z-index:var(--z-popover,10000);max-width:calc(100vw - var(--space-4));}
 .od2-combat-menu .gw-combat-menu__list{position:static;inset:auto;box-sizing:border-box;min-width:min(180px,calc(100vw - var(--space-4)));max-width:calc(100vw - var(--space-4));max-height:min(420px,calc(100dvh - var(--space-4)));overflow-y:auto;}
 .od2-combat .gw-combat-menu__trigger{padding:var(--space-0);border:0;background:transparent;font:inherit;}
 .od2-combat .gw-combat-menu__trigger:focus-visible{outline:1px solid var(--accent);outline-offset:2px;}
 .od2-combat-status{font-size:12px;color:var(--text-muted);margin:var(--space-0);}
 .od2-combat-status p{margin:var(--space-0) var(--space-0) var(--space-1);}
-.od2-combat-sheet{width:min(1100px,calc(100vw - 26px));max-height:calc(100dvh - 42px);}
-.od2-combat-sheet__body{min-height:0;overflow:auto;}
 .od2-combat-group{margin:var(--space-2) var(--space-0) var(--space-half);color:var(--text-muted);font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.02em;}
 .od2-combat .gw-combat-list>.od2-combat-group:first-child{margin-top:var(--space-0);}

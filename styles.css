@@ -6,21 +6,13 @@
 @font-face{font-family:'Gravewright Source Serif';font-style:normal;font-weight:400;font-display:swap;src:url('./assets/fonts/source-serif-4-400-latin-ext.woff2') format('woff2');unicode-range:U+100-12B,U+12E-130,U+134-151,U+154-165,U+168-17F,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1CD-1DC,U+1E6-1E7,U+1F8-1F9,U+218-21B,U+237,U+251,U+259,U+261,U+2C7-2CC,U+2DD,U+1E0C-1E0F,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E36-1E3B,U+1E3E-1E3F,U+1E42-1E49,U+1E5A-1E63,U+1E6C-1E6F,U+1E80-1E85,U+1E8E-1E8F,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A9,U+20AB,U+20B9-20BA,U+20BD,U+2113;}
 @font-face{font-family:'Gravewright Source Serif';font-style:normal;font-weight:600;font-display:swap;src:url('./assets/fonts/source-serif-4-600-latin.woff2') format('woff2');unicode-range:U+20-7E,U+A0-FF,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+300-301,U+303-304,U+308-309,U+323,U+329,U+2002,U+2009,U+200B,U+2013-2014,U+2018-201A,U+201C-201E,U+2022,U+2026,U+2032-2033,U+2039-203A,U+2044,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215;}
 @font-face{font-family:'Gravewright Source Serif';font-style:normal;font-weight:600;font-display:swap;src:url('./assets/fonts/source-serif-4-600-latin-ext.woff2') format('woff2');unicode-range:U+100-12B,U+12E-130,U+134-151,U+154-165,U+168-17F,U+18F,U+192,U+1A0-1A1,U+1AF-1B0,U+1CD-1DC,U+1E6-1E7,U+1F8-1F9,U+218-21B,U+237,U+251,U+259,U+261,U+2C7-2CC,U+2DD,U+1E0C-1E0F,U+1E20-1E21,U+1E24-1E25,U+1E2A-1E2B,U+1E36-1E3B,U+1E3E-1E3F,U+1E42-1E49,U+1E5A-1E63,U+1E6C-1E6F,U+1E80-1E85,U+1E8E-1E8F,U+1E92-1E93,U+1E97,U+1E9E,U+1EF2-1EF9,U+2020,U+20A9,U+20AB,U+20B9-20BA,U+20BD,U+2113;}
-:root{--od2-font:'Gravewright Source Serif',Georgia,'Times New Roman',serif;--od2-title:'Gravewright Cinzel',Georgia,'Times New Roman',serif;}
+:scope{--od2-font:'Gravewright Source Serif',Georgia,'Times New Roman',serif;--od2-title:'Gravewright Cinzel',Georgia,'Times New Roman',serif;}
 :where(.od2-sheet,.od2-modal,.od2-combat,.od2-chat-actions) {
   --space-0:0px;--space-px:1px;--space-half:2px;--space-1:4px;--space-2:8px;
   --space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-7:28px;
   --space-8:32px;--space-10:40px;--space-12:48px;--space-14:56px;--space-16:64px;
   --radius-sm:4px;--radius-md:8px;--radius-lg:12px;--radius-xl:16px;
   --radius-pill:999px;--radius-circle:50%;
-}
-/* Native inline layout preferences and detached/minimized windows keep control. */
-.gw-window:is(.actor-directory__sheet,.token-sheet):has(.od2-sheet){box-sizing:border-box;}
-.gw-window:is(.actor-directory__sheet,.token-sheet):has(.od2-sheet):not(.gw-window--detached,.gw-window--minimized){
-  width:min(840px,calc(100vw - 32px));height:min(720px,calc(100dvh - 32px));
-  left:max(16px,calc((100vw - 840px)/2));top:16px;right:auto;bottom:auto;
-  min-width:min(320px,calc(100vw - 32px));min-height:min(280px,calc(100dvh - 32px));
-  max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);
 }
 .od2-sheet {
   --od2-paper:#141618;--od2-ink:#f0ebe0;--od2-muted:#a9aba8;
@@ -95,11 +87,12 @@
 .od2-about-seals img{display:block;height:64px;width:auto;}
 .od2-about-seals .od2-about-licence{height:42px;}
 
-/* Windows use the host modal. */
-.ownership-modal-overlay>.table-modal-window.od2-modal{width:min(560px,calc(100vw - 26px));min-height:0;max-height:calc(100dvh - 42px);padding:var(--space-0);border:1px solid #a98d50;border-radius:var(--radius-sm);background:#181b1d;color:#f0ebe0;font:13px/1.5 var(--od2-font);font-variant-numeric:lining-nums tabular-nums;color-scheme:dark;--od2-gold:#cda85a;--od2-muted:#a9aba8;--od2-ink:#f0ebe0;}
-.od2-modal .od2-modal-title{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:var(--space-1) var(--space-3);border-bottom:1px solid #cda85a4d;color:#ecdcb4;font:500 15px/1.3 var(--od2-title);}
-.od2-modal .od2-close{min-height:26px;padding:var(--space-0) var(--space-1);border:0;background:none;color:inherit;font:21px var(--od2-font);cursor:pointer;}
-.od2-modal .od2-modal-body{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-3);max-height:min(680px,calc(100dvh - 90px));padding:var(--space-3);overflow:auto;}
+/* The windows of the system: the frame is the table's, `od2-modal` is the content. */
+:scope.table-modal-window{min-width:0;min-height:0;max-height:calc(100dvh - 42px);border-color:#a98d50;background:#181b1d;color:#f0ebe0;color-scheme:dark;}
+:scope.table-modal-window>header{border-bottom-color:#cda85a4d;color:#ecdcb4;font-family:var(--od2-title);}
+.od2-modal{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;padding:var(--space-0);overflow:hidden;color:#f0ebe0;font:13px/1.5 var(--od2-font);font-variant-numeric:lining-nums tabular-nums;color-scheme:dark;--od2-gold:#cda85a;--od2-muted:#a9aba8;--od2-ink:#f0ebe0;}
+.od2-modal .od2-modal-body{display:grid;grid-template-columns:minmax(0,1fr);flex:0 1 auto;gap:var(--space-3);min-height:0;padding:var(--space-3);overflow:auto;}
+:scope.table-modal-window:not([style*=height])>.od2-modal>.od2-modal-body{max-height:min(680px,calc(100dvh - 90px));}
 .od2-modal :is(input,select,textarea){width:100%;min-height:30px;padding:var(--space-1) var(--space-2);border:1px solid #c9c4b440;border-radius:var(--radius-sm);background:#0f1113;color:inherit;font:inherit;}
 .od2-modal textarea{min-height:84px;max-height:320px;field-sizing:content;resize:vertical;}
 :is(.od2-sheet,.od2-modal) [aria-invalid=true]{border-color:#e0a04a!important;}
@@ -147,7 +140,6 @@
 .od2-cast-line strong{flex:1 1 140px;}
 
 /* Creation: steps on top, the choice in the middle, the result beside the buttons. */
-.ownership-modal-overlay>.table-modal-window.od2-modal.od2-builder{width:min(700px,calc(100vw - 26px));}
 .od2-steps{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);margin:var(--space-0);padding:var(--space-0) var(--space-0) var(--space-1);border-bottom:1px solid #cda85a38;color:var(--od2-muted);list-style:none;}
 .od2-steps [aria-current]{color:#ecdcb4;box-shadow:0 5px 0 -3px var(--od2-gold);font-weight:600;}
 .od2-builder-panel{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:var(--space-3);min-height:220px;}
@@ -186,10 +178,6 @@
 .od2-modal .od2-focus-control output{grid-column:2;grid-row:2;text-align:right;}
 
 /* Documents of the table. */
-.ownership-modal-overlay>.item-sheet:has(.od2-item-sheet){width:min(600px,calc(100vw - 32px));height:fit-content;min-height:0;max-height:max-content;}
-.item-sheet:has(.od2-item-sheet)>form{flex:0 0 auto;height:auto;}
-.item-sheet:has(.od2-item-sheet)>.gw-module-surface{flex:0 1 auto;min-height:0;max-height:calc(100dvh - 72px);overflow:auto;}
-.item-sheet:has(.od2-item-sheet):not([style*=height])>.gw-module-surface{max-height:min(680px,calc(100dvh - 72px));}
 .od2-sheet.od2-item-sheet{height:auto;}
 .od2-sheet.od2-item-sheet .od2-header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:flex-start;gap:var(--space-1) var(--space-3);min-height:0;padding:var(--space-2) var(--space-3);}
 .od2-sheet.od2-item-sheet .od2-character-actions{margin:var(--space-0) var(--space-0) var(--space-0) auto;align-self:center;}
@@ -216,3 +204,5 @@
   .od2-target-row>.od2-target-note{grid-column:1/-1;}
 }
 @media(prefers-reduced-motion:reduce){.od2-sheet *,.od2-modal *{scroll-behavior:auto!important;transition:none!important;}}
+.od2-settings-open{justify-self:start;min-height:30px;padding:var(--space-1) var(--space-3);border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface);color:var(--text);font:inherit;cursor:pointer;}
+.od2-settings-open:hover:enabled{border-color:var(--accent);}

@@ -12,7 +12,7 @@ This is compatible material. It is neither official nor endorsed by Old Dragon E
 
 | Component | Version |
 | --- | --- |
-| [Gravewright VTT](https://github.com/Gravewright/gravewright/releases) | **0.4.6 or newer** |
+| [Gravewright VTT](https://github.com/Gravewright/gravewright/releases) | **0.6.0 or newer** |
 | [Translator](https://github.com/Gravewright/translator), for an interface in Portuguese or Spanish | **0.1.8 or newer** |
 
 The interface is in English, Portuguese and Spanish. The rules data is in Portuguese, the language of the SRD.
@@ -40,9 +40,14 @@ The SRD goes up to level 10, and so do the classes.
 
 - **Create character** goes through attributes, race, class, specialization, choices, spells and equipment. The attribute styles of the SRD and typed values are available.
 - **Level up** opens when the XP is enough. It rolls the hit die once and shows what the level brings.
-- **Settings → System → Customize** has one checkbox for the SRD, one for each installed content module and one for the table's own compendiums. Every marked book is used together in creation, level up and search.
+- **Settings → Preferences → Old Dragon 2: SRD** has one checkbox for the SRD, one for each installed content module and one for the table's own compendiums. Every marked book is used together in creation, level up and search.
 - Favorites come first on the main tab. **Edit mode** shows fields and adjustments. **Read**, in the **⋮** menu of a line, shows the full rule.
 - **New day** gives back hit points, daily uses and memorized spells.
+
+## Money and travel
+
+- Merchants, chests and drops of the table change the character sheet. Prices are those of the SRD. Magic items have no price there, so the GM sets it.
+- Travel starts with movement 9 per day and the terrain costs of table 6.12 of the SRD. The GM changes them in the map, for a group with another movement, a trail or a road.
 
 ## Combat
 

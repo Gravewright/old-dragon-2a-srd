@@ -12,7 +12,7 @@ Este é um material compatível. Não é oficial nem endossado pela Old Dragon E
 
 | Componente | Versão |
 | --- | --- |
-| [Gravewright VTT](https://github.com/Gravewright/gravewright/releases) | **0.4.6 ou mais recente** |
+| [Gravewright VTT](https://github.com/Gravewright/gravewright/releases) | **0.6.0 ou mais recente** |
 | [Translator](https://github.com/Gravewright/translator), para a interface em português ou espanhol | **0.1.8 ou mais recente** |
 
 A interface está em inglês, português e espanhol. Os dados das regras estão em português, a língua do SRD.
@@ -40,9 +40,14 @@ O SRD vai até o nível 10, e as classes também.
 
 - **Criar personagem** passa por atributos, raça, classe, especialização, escolhas, magias e equipamento. Estão disponíveis os estilos de atributos do SRD e os valores digitados.
 - **Subir de nível** abre quando o XP é suficiente. Rola o dado de vida uma vez e mostra o que o nível traz.
-- **Configurações → Sistema → Personalizar** tem uma caixa para o SRD, uma para cada módulo de conteúdo instalado e uma para os compêndios da mesa. Todos os livros marcados valem juntos na criação, na subida de nível e na busca.
+- **Configurações → Preferências → Old Dragon 2: SRD** tem uma caixa para o SRD, uma para cada módulo de conteúdo instalado e uma para os compêndios da mesa. Todos os livros marcados valem juntos na criação, na subida de nível e na busca.
 - Os favoritos vêm primeiro na aba principal. O **modo de edição** mostra os campos e os ajustes. **Ler**, no menu **⋮** de uma linha, mostra a regra completa.
 - **Novo dia** devolve pontos de vida, usos diários e magias memorizadas.
+
+## Dinheiro e viagem
+
+- Mercadores, baús e saques da mesa mudam a ficha do personagem. Os preços são os do SRD. Itens mágicos não têm preço nele, então o mestre define.
+- A viagem começa com movimento 9 por dia e os custos de terreno da tabela 6.12 do SRD. O mestre muda isso no mapa, para um grupo com outro movimento, uma trilha ou uma estrada.
 
 ## Combate
 

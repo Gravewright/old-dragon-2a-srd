@@ -1,4 +1,5 @@
 import {createForms} from './forms.js';
+import {openScene} from './host.js';
 import {rollLabel,rollResult} from './rolls.js';
 import {EASE,RuleError,abilityScore,agonize,ammoFor,armorStopsSpells,attackFormula,attackOutcome,castingOf,damageFormula,derive,easeOf,exhausted,isExclusive,list,monsterDamage,numeric,plusText,saveValue,signed,sneakMultiplier,spellCount,spellFormula,testOutcome,validDice,weaponAttack,weaponKind,whole} from './rules.js';
 
@@ -6,9 +7,9 @@ const RECEIPTS=20,EASE_KEYS={'-5':'ease.veryHard','-2':'ease.hard',0:'ease.norma
 /** Areas of the rules are written in metres; the map markers are drawn in feet. */
 const feet=metres=>metres/0.3;
 
-/** Tokens somebody may read. The scene comes from the token window or from the map on screen. */
-export async function sceneOf(api,context){if(context.sceneId)return context.sceneId;const maps=await api.maps.state();return maps?.navigatingMapId||maps?.activeMapId||null;}
-export async function sceneTokens(api,sceneId){if(!sceneId)return [];return ((await api.tokens.state({mapId:sceneId})).tokens||[]).filter(token=>token.actorId);}
+/** Tokens somebody may see; the host leaves the actor out of one whose name it hides. The scene comes from the token window or from the map on screen. */
+export async function sceneOf(api,context){return context.sceneId||openScene(api);}
+export async function sceneTokens(api,sceneId){if(!sceneId)return [];return ((await api.tokens.state({mapId:sceneId})).tokens||[]);}
 
 /** Change another sheet once: a conflict reads it again, a receipt already there ends the work. */
 export async function changeSheet(api,target,change,receipt){
@@ -143,13 +144,11 @@ export function createActions({doc,t,api,context,areas,data,name,type,modal,comm
     async function place(option){
       const scene=await sceneOf(api,context);if(!scene||!areas?.available(scene))throw new RuleError('areaSceneRequired');
       const tokens=await sceneTokens(api,scene),caster=tokens.find(own)?.id||null,metres=/^(\d+)/.exec(spell.data?.range||'');window.close();
-      const covers=[...doc.querySelectorAll('.gw-window')].filter(node=>node.querySelector('.od2-sheet')),before=covers.map(node=>node.style.visibility);let area=placed,problem=null;
-      for(const node of covers)node.style.visibility='hidden';
+      let area=placed,problem=null;
       try{
-        const chosen=await areas.place({sceneId:scene,casterId:caster,template:{shape:'sphere',size:feet(option.area)},range:metres&&caster?feet(Number(metres[1])):null});
+        const chosen=await api.screen.aside(()=>areas.place({sceneId:scene,casterId:caster,template:{shape:'sphere',size:feet(option.area)},range:metres&&caster?feet(Number(metres[1])):null}));
         if(chosen){if(area)await areas.remove(area.scene,area.ids);area={scene,ids:await areas.show(scene,chosen.markers,{title:spell.name})};}
       }catch(error){problem=error;}
-      finally{covers.forEach((node,index)=>{node.style.visibility=before[index];});}
       cast(spell,{circle,spend,spent:true,done:state.done,placed:area,problem});
     }
     function draw(){

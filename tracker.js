@@ -1,5 +1,4 @@
 import {createCombatController} from './combat-controller.js';
-import {mountSheet,openModal} from './sheet.js';
 import {LAST_INITIATIVE,MONSTER_INITIATIVE} from './rules.js';
 
 const CHECK_INTERVAL=60000,PENDING_CHECK=1000;
@@ -80,7 +79,7 @@ export async function mountTracker(block,system) {
   function dismissActions(restore=false) {
     const menu=actionMenu;
     if(!menu)return;
-    actionMenu=null;menu.events.abort();menu.node.remove();menu.trigger.setAttribute('aria-expanded','false');
+    actionMenu=null;menu.events.abort();menu.layer.remove();menu.trigger.setAttribute('aria-expanded','false');
     if(restore&&menu.trigger.isConnected)menu.trigger.focus({preventScroll:true});
   }
   function showActions(trigger,entries,last=false) {
@@ -93,14 +92,14 @@ export async function mountTracker(block,system) {
       : [node.scrollLeft||0,node.scrollTop||0];
     const scrollPositions=new Map([[doc,scrollPosition(doc)],[view,scrollPosition(view)]]);
     for(let node=trigger.parentElement;node;node=node.parentElement)scrollPositions.set(node,scrollPosition(node));
-    const popup=el('div','od2-combat od2-combat-menu directory-context-menu'),list=el('div','gw-combat-menu__list');
+    const popup=el('div','od2-combat od2-combat-menu directory-context-menu'),list=el('div','gw-combat-menu__list'),layer=el('div','od2-combat-layer');
     popup.setAttribute('translate','no');list.setAttribute('role','menu');list.setAttribute('aria-label',t('combat.actions'));
     for(const [action,key,task,disabled]of entries) {
       const item=button(action,key,()=>{dismissActions();return task();},{disabled});
       item.className='gw-combat-menu-item';item.setAttribute('role','menuitem');item.dataset.od2CombatantId=trigger.dataset.od2CombatMenu;
       list.append(item);
     }
-    popup.append(list);doc.body.append(popup);actionMenu={node:popup,trigger,events};trigger.setAttribute('aria-expanded','true');
+    popup.append(list);for(const style of system.styles)style.applyTo(layer);layer.append(popup);doc.body.append(layer);actionMenu={layer,trigger,events};trigger.setAttribute('aria-expanded','true');
     const box=popup.getBoundingClientRect(),anchor=trigger.getBoundingClientRect(),margin=8;
     const below=anchor.bottom+4,top=below+box.height<=view.innerHeight-margin?below:anchor.top-box.height-4;
     popup.style.left=Math.max(margin,Math.min(anchor.right-box.width,view.innerWidth-box.width-margin))+'px';
@@ -125,8 +124,6 @@ export async function mountTracker(block,system) {
       event.preventDefault();const items=choices(),index=items.indexOf(doc.activeElement);
       items[event.key==='Home'?0:event.key==='End'?items.length-1:(index+(event.key==='ArrowUp'?-1:1)+items.length)%items.length]?.focus();
     },options);
-    doc.addEventListener('gravewright:directory-menu',event=>{if(event.detail!==popup)dismissActions();},options);
-    doc.dispatchEvent(new CustomEvent('gravewright:directory-menu',{detail:popup}));
   }
   function errorMessage(error) {
     if(error.code==='permission_denied')return 'readOnly';
@@ -149,7 +146,7 @@ export async function mountTracker(block,system) {
     return reloading;
   }
   function changed(event,payload) {
-    if(disposed||context.tableId&&payload?.tableId&&payload.tableId!==context.tableId)return;
+    if(disposed)return;
     const scene=payload?.sceneId??payload?.state?.sceneId??payload?.mapId;
     if(event!=='actors.changed'&&scene&&scene!==context.sceneId)return;
     // Show an authorized newer turn now; the reads below complete it.
@@ -193,7 +190,7 @@ export async function mountTracker(block,system) {
     }
   }
   function modal(title) {
-    const window=openModal(api,doc,t(title),signal,t('close'));window.classList.add('od2-combat-modal');modals.add(window);
+    const window=system.openModal(t(title),{signal});window.classList.add('od2-combat-modal');modals.add(window);
     window.addEventListener('close',()=>modals.delete(window),{once:true});return window;
   }
   async function formModal(title,fieldKey,initial,submit,{type='text',minimum,maximum}={}) {
@@ -234,19 +231,7 @@ export async function mountTracker(block,system) {
       catch(error){notice.hidden=false;notice.textContent=t(errorMessage(error));throw error;}
     });};
   }
-  async function openSheet(entry) {
-    const view=await api.actors.sheet(entry.actor_id,entry.token_id?{tokenId:entry.token_id}:{});
-    if(disposed)return;
-    const window=modal('combat.openSheet');window.classList.add('od2-combat-sheet');
-    const body=el('div','od2-combat-sheet__body');window.append(body);
-    const child=new AbortController(),cleanups=[],abort=()=>child.abort();signal.addEventListener('abort',abort,{once:true});
-    child.signal.addEventListener('abort',()=>{for(const cleanup of cleanups)cleanup();},{once:true});
-    window.addEventListener('close',()=>{child.abort();signal.removeEventListener('abort',abort);},{once:true});
-    const childApi={...api,events:{...api.events,on:(...args)=>{const release=api.events.on(...args);cleanups.push(release);return release;}}};
-    try {await mountSheet({...block,api:childApi,root:body,signal:child.signal,onDispose:cleanup=>cleanups.push(cleanup),context:{...context,actorId:entry.actor_id,
-      actorType:view.actorType||view.type||'character',canEdit:view.canEdit,...entry.token_id?{tokenId:entry.token_id}:{}}},system,false,view);}
-    catch(error){window.close(true);throw error;}
-  }
+  const openSheet=entry=>{api.sheet.open(entry.token_id?{token:entry.token_id}:entry.actor_id);};
   const canOpen=entry=>!!entry.actor_id&&(current.isGM||entry.canControl||!!current.readable?.includes(entry.actor_id));
   function choicesFor(entry) {
     const entries=[],locked=isLocked();
@@ -389,10 +374,8 @@ export async function mountTracker(block,system) {
     for(const node of controls)if(target.contains(node))node.disabled=busy||node.od2Locked;else controls.delete(node);
     if(menuReturn&&!busy)target.querySelector(`[data-od2-combat-menu="${menuReturn}"]`)?.focus({preventScroll:true});
   }
-  for(const event of ['combat.changed','actors.changed','tokens.changed']){
-    const handler=payload=>changed(event,payload);
-    subscriptions.push(event==='actors.changed'&&system.actorUpdates?system.actorUpdates.subscribe(handler):api.events.on(event,handler));
-  }
+  subscriptions.push(system.actorUpdates.subscribe(payload=>changed('actors.changed',payload)));
+  for(const area of ['combat','tokens']){const watch=api[area].onChange(payload=>changed(`${area}.changed`,payload));subscriptions.push(()=>watch.remove());}
   subscriptions.push(api.i18n.onChange(()=>render(true)));
   function dispose(){if(disposed)return;disposed=true;dismissActions();clearInterval(poll);clearTimeout(pendingTimer);for(const unsubscribe of subscriptions)unsubscribe?.();for(const window of modals)window.close(true);shell.remove();}
   signal.addEventListener('abort',dispose,{once:true});
